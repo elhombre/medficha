@@ -1,0 +1,26 @@
+{
+  "name": "medlib",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./calendar": {
+      "types": "./dist/calendar/index.d.ts",
+      "default": "./dist/calendar/index.js"
+    },
+    "./pregnancy-timeline": {
+      "types": "./dist/pregnancy-timeline/index.d.ts",
+      "default": "./dist/pregnancy-timeline/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

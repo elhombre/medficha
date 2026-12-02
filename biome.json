@@ -1,0 +1,109 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.10/schema.json",
+  "css": {
+    "formatter": {
+      "enabled": true
+    },
+    "parser": {
+      "cssModules": true,
+      "tailwindDirectives": true
+    }
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "**",
+      "!**/.*",
+      "!**/build",
+      "!**/dist",
+      "!**/generated",
+      "!**/next-env.d.ts",
+      "!**/node_modules"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "asNeeded",
+      "indentStyle": "space",
+      "indentWidth": 2,
+      "jsxQuoteStyle": "double",
+      "lineWidth": 120,
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    },
+    "globals": [],
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noImportantStyles": {
+          "fix": "none",
+          "level": "off",
+          "options": {}
+        },
+        "useLiteralKeys": {
+          "fix": "none",
+          "level": "off",
+          "options": {}
+        }
+      },
+      "correctness": {
+        "noUndeclaredVariables": "warn",
+        "noUnusedImports": {
+          "fix": "safe",
+          "level": "warn",
+          "options": {}
+        },
+        "noUnusedVariables": {
+          "fix": "none",
+          "level": "error",
+          "options": {}
+        }
+      },
+      "style": {
+        "useConst": {
+          "fix": "safe",
+          "level": "warn",
+          "options": {}
+        },
+        "useEnumInitializers": {
+          "fix": "unsafe",
+          "level": "off",
+          "options": {}
+        },
+        "useImportType": {
+          "fix": "safe",
+          "level": "info",
+          "options": {}
+        },
+        "useSelfClosingElements": {
+          "fix": "safe",
+          "level": "warn",
+          "options": {}
+        },
+        "useTemplate": {
+          "fix": "safe",
+          "level": "warn",
+          "options": {}
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": {
+          "level": "error"
+        }
+      }
+    }
+  },
+  "vcs": {
+    "clientKind": "git",
+    "enabled": false,
+    "useIgnoreFile": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "medficha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "biome ci .",
+    "typecheck": "turbo run typecheck",
+    "bump-version": "npm version --no-git-tag-version --ignore-scripts",
+    "services:up": "node conf/services.mjs up",
+    "services:down": "node conf/services.mjs down",
+    "db:migrate": "pnpm --filter backend cli db:migrate",
+    "account:create": "pnpm --filter backend cli account:create",
+    "account:grant-registry-admin": "pnpm --filter backend cli account:grant-registry-admin",
+    "workspace:create": "pnpm --filter backend cli workspace:create",
+    "db:seed": "pnpm --filter seed seed",
+    "db:clear:data": "pnpm --filter backend cli db:clear:data",
+    "db:clear:all": "pnpm --filter backend cli db:clear:all",
+    "api:generate": "pnpm --filter backend openapi:export && openapi-typescript apps/backend/dist/openapi.json -o apps/frontend/src/api/generated/schema.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10",
+    "openapi-typescript": "^7.13.0",
+    "turbo": "^2.11.13"
+  }
+}
