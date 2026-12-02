@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "patients": [
+    {
+      "person": {
+        "lastName": "Bennett",
+        "firstName": "Maya",
+        "birthDate": "1993-05-18"
+      },
+      "card": {
+        "localRecordNumber": "10428",
+        "rhFactor": "negative"
+      },
+      "cases": [
+        {
+          "caseType": "pregnancy",
+          "status": "delivered",
+          "regDate": "2025-02-10",
+          "regWeeks": 8,
+          "regDays": 3,
+          "diagnoses": [{ "code": "rh_negative" }],
+          "events": [
+            {
+              "eventType": "first_screening_pc",
+              "status": "completed",
+              "actualStartDate": "2025-03-07",
+              "result": "One fetus with cardiac activity. Screening report filed."
+            }
+          ],
+          "deliveryOutcome": {
+            "date": "2025-09-14",
+            "gestation": { "weeks": 39, "days": 2 },
+            "method": "vaginal"
+          }
+        }
+      ]
+    }
+  ]
+}

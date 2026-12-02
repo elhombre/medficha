@@ -1,0 +1,114 @@
+.pregnancy-row-metrics {
+  column-gap: var(--mantine-spacing-xs);
+}
+
+.pregnancy-row-metrics > .patient-row-metric {
+  align-content: start;
+}
+
+.pregnancy-row-metrics > .patient-row-metric > :last-child {
+  white-space: normal;
+}
+
+@media (max-width: 55.99em) {
+  .pregnancy-row-metrics[data-show-leave-start] {
+    --metric-gap: 0.375rem;
+    --metric-readable-width: calc(5.875rem * var(--text-scale));
+    --metric-third-width: calc((100% - 2 * var(--metric-gap)) / 3);
+    column-gap: var(--metric-gap);
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+          min(
+            100%,
+            max(var(--metric-readable-width), var(--metric-third-width))
+          ),
+          1fr
+        )
+      );
+  }
+
+  .pregnancy-row-metrics[data-show-leave-start]
+    .patient-row-metric
+    > :last-child {
+    font-size: calc(0.8125rem * var(--text-scale));
+  }
+}
+
+@media (min-width: 56em) {
+  .patient-diagnosis-dropdown {
+    min-width: 11rem;
+    max-width: calc(100vw - 1rem);
+  }
+
+  .patient-diagnosis-dropdown [role="option"] > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pregnancy-row-metrics[data-show-leave-start] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .patient-row:has(> .patient-row-metrics.pregnancy-row-metrics) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 1fr) 4.5rem;
+  }
+
+  @container patient-list (max-width: 38em) {
+    .patient-row:has(> .patient-row-metrics.pregnancy-row-metrics) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      height: auto;
+      gap: var(--mantine-spacing-xs);
+    }
+
+    .pregnancy-row-metrics {
+      grid-column: 1 / -1;
+    }
+
+    .patient-row:has(> .pregnancy-row-metrics) > .patient-row-indicators {
+      grid-column: 2;
+    }
+  }
+}
+
+.pregnancy-row-risk {
+  display: inline-flex;
+  color: var(--mantine-color-red-8);
+}
+
+.pregnancy-row-multiple {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--mantine-color-blue-8);
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+}
+
+.pregnancy-row-multiple[data-chorions="2"] .pregnancy-row-second-twin {
+  color: var(--mantine-color-teal-8);
+}
+
+[data-mantine-color-scheme="dark"] .pregnancy-row-risk {
+  color: var(--mantine-color-red-4);
+}
+
+[data-mantine-color-scheme="dark"] .pregnancy-row-multiple {
+  color: var(--mantine-color-blue-3);
+}
+
+[data-mantine-color-scheme="dark"]
+  .pregnancy-row-multiple[data-chorions="2"]
+  .pregnancy-row-second-twin {
+  color: var(--mantine-color-teal-3);
+}
+
+.pregnancy-row-multiple[data-chorions="unknown"] {
+  color: var(--mantine-color-gray-7);
+}
+
+[data-mantine-color-scheme="dark"]
+  .pregnancy-row-multiple[data-chorions="unknown"] {
+  color: var(--mantine-color-dark-1);
+}

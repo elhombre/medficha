@@ -1,0 +1,19 @@
+{
+  "name": "seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "seed": "pnpm --silent --filter medlib build && pnpm --silent --filter backend build && pnpm --silent build && node dist/main.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "backend": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~6.0.3"
+  }
+}
